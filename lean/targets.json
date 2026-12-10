@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122447-FBA8-hardin-a229507-one-defect-three-colouring-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 5$ arrays with entries in $\\{0,1,2\\}$ that have exactly one monochromatic bond and introduce colours in the order $0,1,2$ on their first appearances when read row by row, from left to right within each row. A bond joins opposite corners of a contiguous $2\\times 2$ block. Each block gives two bonds, and a bond is monochromatic when its endpoints have equal colours.\n\nShow that for every integer $n\\ge 10$, the counts satisfy\n$$\n\\begin{aligned}\na(n)={}&30a(n-1)-225a(n-2)-540a(n-3)+8748a(n-4)\\\\\n      &-9720a(n-5)-72900a(n-6)+174960a(n-7)-104976a(n-8).\n\\end{aligned}\n$$",
+          "title": "Hardin’s conjectured recurrence for one-defect three-colourings (OEIS A229507)",
+          "value": "The recurrence determines all subsequent counts for the five-column strip from its terms at indices 2 through 9."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $a(n)$ 为满足下列条件的 $n\\times 5$ 数组的个数。数组元素属于 $\\{0,1,2\\}$，恰有一条同色边，且按行从上到下、每行从左到右读取时，首次出现的颜色按 $0,1,2$ 的顺序引入。每个相邻的 $2\\times 2$ 子块的两条对角线各给出一条边，端点颜色相同的边称为同色边。\n\n证明对每个整数 $n\\ge 10$，计数都满足\n$$\n\\begin{aligned}\na(n)={}&30a(n-1)-225a(n-2)-540a(n-3)+8748a(n-4)\\\\\n      &-9720a(n-5)-72900a(n-6)+174960a(n-7)-104976a(n-8).\n\\end{aligned}\n$$",
+          "title": "Hardin 的单缺陷三染色递推猜想（OEIS A229507）",
+          "value": "这条递推式用五列条带在下标 2 至 9 的计数确定其后各项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229507, FORMULA, first line, “Empirical: a(n) = 30*a(n-1) - 225*a(n-2) - 540*a(n-3) + 8748*a(n-4) - 9720*a(n-5) - 72900*a(n-6) + 174960*a(n-7) - 104976*a(n-8) for n > 9.” NAME defines the arrays, and OFFSET (1,2) starts the sequence at index 1.",
+        "path": "README.md",
+        "prior_credit": "OEIS credits the entry to R. H. Hardin. The first FORMULA line gives the recurrence as empirical. TrureTuring proves the full recurrence for the literal count in D5.S3.StatisticalMechanics.Potts.DiagonalStripDefects.HardinA229507Strip.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "5c573fb46185677021ff554aae7b89d399d8cb11",
+        "sha256": "281c580591cd597e9fc3c12ec59e5e3a1678bf3a0a5782d63e48d520cdb3e903"
+      },
+      "state": "preparing",
+      "target_digest": "1e9ec4ce472cedb8fdbbde963b10908f1e35ae52ff53fb899b63159aa02bd705"
+    }
+  }
 }
