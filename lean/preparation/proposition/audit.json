@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The auxiliary Lean count is defined for zero rows, but the OEIS offset is one and the least height used anywhere in the recurrence is two.",
+      "clause": "array-domain",
+      "conclusion": "The finite universe has one element per literal array before the defect and first-appearance tests, and the cardinality counts the arrays passing both.",
+      "definitions": "A coloring is one total function from the product of the n row positions and five column positions to the three colors of Fin 3.",
+      "dependencies": "Fin, its product and function finite instances, and Finset.univ enumerate the rectangular arrays. List.ofFn supplies the rows in increasing order.",
+      "hypotheses": "The width is fixed at five. Membership in Fin 3 is the whole palette restriction, and the predicate separately filters for one defect and canonical order.",
+      "nonvacuity": "The finite universe contains arrays at every positive height. At height two the rows 00000 and 01111 pass the exact-one and canonical tests.",
+      "quantifiers": "The source defines a count for every positive row number, and the recurrence binds every index at least ten.",
+      "scope_and_credit": "A229507 NAME gives the rectangular array count in the OEIS entry credited to R. H. Hardin. The frozen target fixes that count at width five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no adjacent row pairs for height one, and no extra bonds join boundary rows or connect the first and last columns.",
+      "clause": "diagonal-bonds",
+      "conclusion": "The sum over consecutive rows counts each monochromatic diagonal or antidiagonal exactly once, as each bond has a unique row pair and column pair.",
+      "definitions": "The eight ordered column pairs encode upper and lower endpoints of diagonals and antidiagonals. The edge filter checks equality of their colors.",
+      "dependencies": "A229507.between supplies the eight pairs, bondDefects tests their endpoints, and tailDefects walks the list of successive rows.",
+      "hypotheses": "The row list is in array order and the recursion pairs consecutive rows. The within-row edge set is empty and only internal blocks contribute.",
+      "nonvacuity": "At height two the one row pair has eight eligible bonds, including the upper column one to lower column zero bond.",
+      "quantifiers": "For every neighboring pair of rows, all four neighboring pairs of columns contribute both opposite-corner orientations.",
+      "scope_and_credit": "The bond convention expands the diagonal and antidiagonal connections named in A229507 and agrees with the fixed problem archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-row array has defect total zero. The source lists its count as zero and the least lagged height in the target is two.",
+      "clause": "exact-one",
+      "conclusion": "The equality with one excludes both arrays with zero monochromatic bonds and arrays with more than one such bond.",
+      "definitions": "A229507.defects returns the natural number of equal-colored endpoints along the prescribed bonds, summed over the whole array.",
+      "dependencies": "The row-list conversion, the empty horizontal bond set and the successive-row filter are applied inside the finite array predicate.",
+      "hypotheses": "A counted array must have defect total equal to one and must also meet the canonical first-appearance condition.",
+      "nonvacuity": "For the two rows 00000 and 01111, only the diagonal ending at the lower left zero has equal colors. The first-appearance order is valid.",
+      "quantifiers": "The one-defect predicate is evaluated separately for each array in the finite universe at the specified height.",
+      "scope_and_credit": "This is the exact one-mistake sequence in A229507. The zero-defect count A203980 with its different row indexing is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first cell of a nonempty array the only possible color is zero. At the start of a later row, earlier rows still precede that cell.",
+      "clause": "row-major-order",
+      "conclusion": "Applying the predicate at a color’s first occurrence forces all smaller colors to have appeared before it. Ordered first appearances also imply the predicate at every occurrence.",
+      "definitions": "The order lifted by finProdFinEquiv has rank five times the zero-based row plus the zero-based column.",
+      "dependencies": "LinearOrder.lift' with finProdFinEquiv supplies the cell order, and A229507.Canonical imposes the lower-color witness condition.",
+      "hypotheses": "The ordering covers the full product of cells, with columns increasing within each row before the next row begins.",
+      "nonvacuity": "An array whose rows begin with 00000 and 01111 at height two meets the order test, since zero precedes every occurrence of one.",
+      "quantifiers": "For every cell and each color smaller than its color, the predicate requires an earlier cell with that smaller color.",
+      "scope_and_credit": "This interprets the row-major color introduction in A229507 NAME for the complete rectangle, as spelled out in the fixed archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row transition does not restart the first-appearance order, and a valid two-color array may leave color two unused.",
+      "clause": "global-palette",
+      "conclusion": "The set of colors used is an initial segment of zero, one and two, with their first appearances in that order.",
+      "definitions": "Fin 3 gives the set of available colors. The canonical predicate only tests for smaller colors when a larger one actually occurs.",
+      "dependencies": "The same lifted Fin product order is used in the count filter and in the local decidability instance for the canonical predicate.",
+      "hypotheses": "All occurrences of a color share a single array-wide order. There is no assumption that the coloring hits every member of Fin 3.",
+      "nonvacuity": "The height-two witness 00000 followed by 01111 meets the global order and uses only colors zero and one.",
+      "quantifiers": "One canonical predicate is applied to the whole function on the cell product. Its witnesses range over all earlier cells.",
+      "scope_and_credit": "The archive explicitly allows unused colors and records a single global normalization for Hardin’s one-defect arrays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t equal to zero the current index is ten and the oldest input is a(2). The listed a(1) is part of the count sequence but is never read by this recurrence.",
+      "clause": "offset-and-integer-arithmetic",
+      "conclusion": "The cast in the target equality fixes integer arithmetic for the signed recurrence, preserving subtraction of the negative contributions.",
+      "definitions": "OFFSET (1,2) specifies index one as the start. Counts are natural cardinalities, which enter the recurrence as integers.",
+      "dependencies": "The target uses natural row indices for the array count and integer arithmetic in the equality, with no power-series interpretation needed.",
+      "hypotheses": "The recurrence starts at index ten. All eight lagged terms are defined in the sequence, and no initial count is assumed as an extra hypothesis.",
+      "nonvacuity": "The parameter t has a zero case, so there is an actual first equality at index ten with defined integer operands.",
+      "quantifiers": "Every target index is of the form t plus ten for a natural t, so each term of the equation is within the indexed OEIS sequence.",
+      "scope_and_credit": "The indexing comes from A229507 OFFSET and the signed equality comes from its first FORMULA line. The second FORMULA line is a separate assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking t equal to zero includes n equal to ten and uses indices nine through two. There is no claim for n at most nine.",
+      "clause": "universal-recurrence",
+      "conclusion": "The signed coefficients at lags one through eight are 30, −225, −540, 8748, −9720, −72900, 174960 and −104976. Lean asserts the same equality with the original positive direction.",
+      "definitions": "Each occurrence of a(n-k) is the same literal one-defect count at the lagged row number, viewed in the integers.",
+      "dependencies": "The frozen declaration uses the count and integer arithmetic. The fixed HardinA229507Strip.result at the same shift is separate proof evidence.",
+      "hypotheses": "Width five, the diagonal bond set, exactly one defect and global row-major introduction enter through the count. There is no further premise on t.",
+      "nonvacuity": "There are infinitely many natural t and no antecedent to discharge. In particular t equal to zero is included without an extra assumption.",
+      "quantifiers": "The source requires every integer n greater than nine. The bijection n = t + 10 with natural t gives exactly that range.",
+      "scope_and_credit": "A229507 FORMULA line one gives the empirical equality in Hardin’s entry. TrureTuring’s result proves that equality and does not supply a generating-function claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a224770233bc543bf0a3f7639214fa4e06014359afeee5d4879694b4ba3b6b7",
+  "repository": "lean4human/L4H-20261210-122447-FBA8-hardin-a229507-one-defect-three-colouring-recurrence",
+  "reviewer_operation": "site-review-02gU9tr_g1egToy2PpXh7GA-5urk_XaLo0XeftW7Rtk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen original statement and assumptions with the A229507 NAME, OFFSET and first FORMULA line and with the fixed problem archive. The clause anchors account for the width, palette, unique defect, internal bonds, global order, allowed unused colors, indexing and the complete signed recurrence. Every requested index occurs as t plus ten. The different claim in the second FORMULA line and the companion A203980 recurrence are recorded separately.",
+  "source_digest": "281c580591cd597e9fc3c12ec59e5e3a1678bf3a0a5782d63e48d520cdb3e903",
+  "target_id": "proposition"
+}
