@@ -24,6 +24,30 @@
           "value": "这条递推式用五列条带在下标 2 至 9 的计数确定其后各项。"
         }
       },
+      "review": {
+        "boundary_cases": "The OEIS offset is one. The height-one count is zero because no bond exists. The t equal to zero instance is the recurrence at index ten with oldest lag two.",
+        "correspondence": {
+          "conclusion": "For each natural t the displayed equality in the integers holds at index t plus ten, with the eight stated signed coefficients and lags.",
+          "correspondence": "The count filter implements the original array definition, and replacing the translated index n by t plus ten preserves the integer range and all eight lagged indices.",
+          "definitions": "The frozen count filters Fin n × Fin 5 → Fin 3 by the sum of equal-color diagonal and antidiagonal bonds and by global canonical color introduction.",
+          "hypotheses": "The width is five, only the internal diagonal orientations count, there is exactly one defect, and colors first appear in row-major order when used.",
+          "reviewer": "site-review-02gU9tr_g1egToy2PpXh7GA-5urk_XaLo0XeftW7Rtk",
+          "scope": "The frozen proposition covers only the first FORMULA line of A229507 at its original width, budget, and range. The nearby generating functions and A203980 have their own source coordinates.",
+          "source_statement": "A229507 NAME defines the arrays, OFFSET starts at one, and the first FORMULA line asserts the empirical recurrence for every integer index greater than nine."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own finite count, row and cell order, and defect filter. The proof cites the fixed upstream result separately.",
+        "domains": "The count ranges over finite rectangular arrays with a three-element palette. The natural cardinalities are used in an equality of integers.",
+        "evidence": {
+          "audit_sha256": "7bd293e6b94b032b6a46fec1b190eb9015ec224432ca2118b1995b9668b50fa1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a224770233bc543bf0a3f7639214fa4e06014359afeee5d4879694b4ba3b6b7"
+        },
+        "nonvacuity": "The target quantifies over every natural t with no additional premise, and the height-two array with rows 00000 and 01111 is a literal counted object.",
+        "preparer": "site-publication-5c573fb46185677021ff554aae7b89d399d8cb11",
+        "reviewer": "site-review-02gU9tr_g1egToy2PpXh7GA-5urk_XaLo0XeftW7Rtk",
+        "source_sha256": "281c580591cd597e9fc3c12ec59e5e3a1678bf3a0a5782d63e48d520cdb3e903",
+        "target_digest": "1e9ec4ce472cedb8fdbbde963b10908f1e35ae52ff53fb899b63159aa02bd705"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "5c573fb46185677021ff554aae7b89d399d8cb11",
         "sha256": "281c580591cd597e9fc3c12ec59e5e3a1678bf3a0a5782d63e48d520cdb3e903"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e9ec4ce472cedb8fdbbde963b10908f1e35ae52ff53fb899b63159aa02bd705"
     }
   }

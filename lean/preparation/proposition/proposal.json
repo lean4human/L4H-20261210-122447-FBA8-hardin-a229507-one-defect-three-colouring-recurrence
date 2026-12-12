@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 5$ arrays with entries in $\\{0,1,2\\}$",
+      "id": "array-domain",
+      "lean_fragment": "Finset.univ.filter fun f : Fin n × Fin 5 → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bond joins opposite corners of a contiguous $2\\times 2$ block. Each block gives two bonds, and a bond is monochromatic when its endpoints have equal colours.",
+      "id": "diagonal-bonds",
+      "lean_fragment": "def A229507.horizontal : Finset (Fin 5 × Fin 5) := ∅\n\n/-- Column pairs for diagonal and antidiagonal bonds between consecutive rows. -/\ndef A229507.between : Finset (Fin 5 × Fin 5) :=\n  {(0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3)}\n\ndef A229507.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : A229507.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that have exactly one monochromatic bond",
+      "id": "exact-one",
+      "lean_fragment": "A229507.defects A229507.horizontal A229507.between (List.ofFn fun i j => f (i, j)) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "introduce colours in the order $0,1,2$ on their first appearances when read row by row, from left to right within each row.",
+      "id": "row-major-order",
+      "lean_fragment": "def A229507.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- Count the arrays with exactly one monochromatic bond and row-major colour introduction. -/\ndef A229507.count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun f : Fin n × Fin 5 → Fin 3 =>\n    @A229507.Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f) :=\n    fun _ => by unfold A229507.Canonical; infer_instance",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same colour order applies across the whole array, and some colours may be unused.",
+      "id": "global-palette",
+      "lean_fragment": "    (@A229507.Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=1$. The recurrence is an equality in $\\mathbb{Z}$.",
+      "id": "offset-and-integer-arithmetic",
+      "lean_fragment": "  ∀ t : ℕ,\n    (A229507.count (t + 10) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every integer $n\\ge 10$, the counts satisfy\n$$\n\\begin{aligned}\na(n)={}&30a(n-1)-225a(n-2)-540a(n-3)+8748a(n-4)\\\\\n      &-9720a(n-5)-72900a(n-6)+174960a(n-7)-104976a(n-8).\n\\end{aligned}\n$$",
+      "id": "universal-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (A229507.count (t + 10) : ℤ) =\n      30 * A229507.count (t + 9) - 225 * A229507.count (t + 8) -\n        540 * A229507.count (t + 7) + 8748 * A229507.count (t + 6) -\n        9720 * A229507.count (t + 5) - 72900 * A229507.count (t + 4) +\n        174960 * A229507.count (t + 3) - 104976 * A229507.count (t + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c573fb46185677021ff554aae7b89d399d8cb11",
+  "reading": {
+    "en": {
+      "contribution": "The formal target spells out the array filter and asserts the integer equality uniformly from index ten. The separate proof file cites the fixed theorem for this full index range.",
+      "credit": "OEIS credits entry A229507 to R. H. Hardin, dated 25 September 2013. The first FORMULA line is labeled empirical and has no separate byline or date. The complete Lean recurrence is credited to the fixed TrureTuring declaration.",
+      "motivation": "The empirical equality would determine every subsequent count from the eight literal counts at indices two through nine.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 5$ arrays with entries in $\\{0,1,2\\}$ that have exactly one monochromatic bond and introduce colours in the order $0,1,2$ on their first appearances when read row by row, from left to right within each row. A bond joins opposite corners of a contiguous $2\\times 2$ block. Each block gives two bonds, and a bond is monochromatic when its endpoints have equal colours.\n\nShow that for every integer $n\\ge 10$, the counts satisfy\n$$\n\\begin{aligned}\na(n)={}&30a(n-1)-225a(n-2)-540a(n-3)+8748a(n-4)\\\\\n      &-9720a(n-5)-72900a(n-6)+174960a(n-7)-104976a(n-8).\n\\end{aligned}\n$$",
+      "title": "Hardin’s conjectured recurrence for one-defect three-colourings (OEIS A229507)"
+    },
+    "zh": {
+      "contribution": "Lean 目标准确列出数组的筛选条件，并把从下标十开始的递推写成统一的整数等式。单独的解答文件引用涵盖全部下标的固定声明。",
+      "credit": "OEIS A229507 条目署名 R. H. Hardin，条目日期为 2013 年 9 月 25 日。FORMULA 首行标为经验递推，未另署作者或日期。递推的完整 Lean 证明归于固定的 TrureTuring 声明。",
+      "motivation": "这条经验递推式若成立，只需五列数组在下标二至九的八项直接计数，即可确定其后各项。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为满足下列条件的 $n\\times 5$ 数组的个数。数组元素属于 $\\{0,1,2\\}$，恰有一条同色边，且按行从上到下、每行从左到右读取时，首次出现的颜色按 $0,1,2$ 的顺序引入。每个相邻的 $2\\times 2$ 子块的两条对角线各给出一条边，端点颜色相同的边称为同色边。\n\n证明对每个整数 $n\\ge 10$，计数都满足\n$$\n\\begin{aligned}\na(n)={}&30a(n-1)-225a(n-2)-540a(n-3)+8748a(n-4)\\\\\n      &-9720a(n-5)-72900a(n-6)+174960a(n-7)-104976a(n-8).\n\\end{aligned}\n$$",
+      "title": "Hardin 的单缺陷三染色递推猜想（OEIS A229507）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122447-FBA8-hardin-a229507-one-defect-three-colouring-recurrence",
+  "review_scope": {
+    "boundary_cases": "The OEIS offset is one. The height-one count is zero because no bond exists. The t equal to zero instance is the recurrence at index ten with oldest lag two.",
+    "correspondence": {
+      "conclusion": "For each natural t the displayed equality in the integers holds at index t plus ten, with the eight stated signed coefficients and lags.",
+      "correspondence": "The count filter implements the original array definition, and replacing the translated index n by t plus ten preserves the integer range and all eight lagged indices.",
+      "definitions": "The frozen count filters Fin n × Fin 5 → Fin 3 by the sum of equal-color diagonal and antidiagonal bonds and by global canonical color introduction.",
+      "hypotheses": "The width is five, only the internal diagonal orientations count, there is exactly one defect, and colors first appear in row-major order when used.",
+      "reviewer": "site-review-02gU9tr_g1egToy2PpXh7GA-5urk_XaLo0XeftW7Rtk",
+      "scope": "The frozen proposition covers only the first FORMULA line of A229507 at its original width, budget, and range. The nearby generating functions and A203980 have their own source coordinates.",
+      "source_statement": "A229507 NAME defines the arrays, OFFSET starts at one, and the first FORMULA line asserts the empirical recurrence for every integer index greater than nine."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own finite count, row and cell order, and defect filter. The proof cites the fixed upstream result separately.",
+    "domains": "The count ranges over finite rectangular arrays with a three-element palette. The natural cardinalities are used in an equality of integers.",
+    "nonvacuity": "The target quantifies over every natural t with no additional premise, and the height-two array with rows 00000 and 01111 is a literal counted object.",
+    "preparer": "site-publication-5c573fb46185677021ff554aae7b89d399d8cb11",
+    "reviewer": "site-review-02gU9tr_g1egToy2PpXh7GA-5urk_XaLo0XeftW7Rtk",
+    "source_sha256": "281c580591cd597e9fc3c12ec59e5e3a1678bf3a0a5782d63e48d520cdb3e903",
+    "target_digest": "1e9ec4ce472cedb8fdbbde963b10908f1e35ae52ff53fb899b63159aa02bd705"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229507, FORMULA, first line, “Empirical: a(n) = 30*a(n-1) - 225*a(n-2) - 540*a(n-3) + 8748*a(n-4) - 9720*a(n-5) - 72900*a(n-6) + 174960*a(n-7) - 104976*a(n-8) for n > 9.” NAME defines the arrays, and OFFSET (1,2) starts the sequence at index 1.",
+    "path": "README.md",
+    "prior_credit": "OEIS credits the entry to R. H. Hardin. The first FORMULA line gives the recurrence as empirical. TrureTuring proves the full recurrence for the literal count in D5.S3.StatisticalMechanics.Potts.DiagonalStripDefects.HardinA229507Strip.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "5c573fb46185677021ff554aae7b89d399d8cb11",
+    "sha256": "281c580591cd597e9fc3c12ec59e5e3a1678bf3a0a5782d63e48d520cdb3e903"
+  },
+  "source_digest": "281c580591cd597e9fc3c12ec59e5e3a1678bf3a0a5782d63e48d520cdb3e903",
+  "sources": {
+    "README.md": {
+      "sha256": "281c580591cd597e9fc3c12ec59e5e3a1678bf3a0a5782d63e48d520cdb3e903"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev A229507.Row (q k : ℕ) := Fin k → Fin q\n\ndef A229507.horizontal : Finset (Fin 5 × Fin 5) := ∅\n\n/-- Column pairs for diagonal and antidiagonal bonds between consecutive rows. -/\ndef A229507.between : Finset (Fin 5 × Fin 5) :=\n  {(0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3)}\n\ndef A229507.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : A229507.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef A229507.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    A229507.Row q k → List (A229507.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts => A229507.bondDefects V r t + A229507.bondDefects H t t +\n      A229507.tailDefects H V t ts\n\ndef A229507.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (A229507.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => A229507.bondDefects H r r + A229507.tailDefects H V r rs\n\ndef A229507.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- Count the arrays with exactly one monochromatic bond and row-major colour introduction. -/\ndef A229507.count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun f : Fin n × Fin 5 → Fin 3 =>\n    @A229507.Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f) :=\n    fun _ => by unfold A229507.Canonical; infer_instance\n  (Finset.univ.filter fun f : Fin n × Fin 5 → Fin 3 =>\n    A229507.defects A229507.horizontal A229507.between (List.ofFn fun i j => f (i, j)) = 1 ∧\n    (@A229507.Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card\n\n/-- The recurrence at index t + 10 covers all integer indices n ≥ 10. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (A229507.count (t + 10) : ℤ) =\n      30 * A229507.count (t + 9) - 225 * A229507.count (t + 8) -\n        540 * A229507.count (t + 7) + 8748 * A229507.count (t + 6) -\n        9720 * A229507.count (t + 5) - 72900 * A229507.count (t + 4) +\n        174960 * A229507.count (t + 3) - 104976 * A229507.count (t + 2)\n",
+    "state": "preparing",
+    "target_digest": "1e9ec4ce472cedb8fdbbde963b10908f1e35ae52ff53fb899b63159aa02bd705"
+  },
+  "target_id": "proposition"
+}
